@@ -1,0 +1,79 @@
+package com.trinityitsol.goaldigger.feature.dashboard
+
+import androidx.lifecycle.ViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+class DashboardViewModel: ViewModel(){
+
+    private val _uiState = MutableStateFlow(
+        DashboardUiState(
+            tasks = listOf(
+                DashboardTask(
+                    1, "Compose fundamentals",
+                    "Android", 36, true, "Coding"
+                ),
+                DashboardTask(
+                    2, "Rust – Structs and Enums",
+                    "Rust-Basics", 36, true, "Computer Basic"
+                ),
+                DashboardTask(
+                    3, "Rust ownership",
+                    "Rust", 36, false, "Programming Basic"
+                ),
+                DashboardTask(
+                    4, "TCP/IP fundamentals",
+                    "Networking", 36, true, "Computer Network"
+                ),
+                DashboardTask(
+                    5, "React state management",
+                    "MERN", 36, false, "Computer Programming"
+                ),
+                DashboardTask(
+                    6, "Database",
+                    "SQLite", 15, false, "RDBMS"
+                ),
+                DashboardTask(
+                    7, "Tailwind CSS Review",
+                    "UI/UX", 10, true, "Style Sheet"
+                ),
+                DashboardTask(
+                    8, "GUPI - History",
+                    "Technology Updates", 10, true, "Fundamentals"
+                )
+            )
+        )
+    )
+
+    val uiState: StateFlow<DashboardUiState> =
+        _uiState.asStateFlow()
+
+    fun toggleTask(taskId: Int) {
+        val currentState = _uiState.value
+
+        val updatedCompletedIds =
+            if (taskId in currentState.completedTaskIds) {
+                currentState.completedTaskIds - taskId
+            } else {
+                currentState.completedTaskIds + taskId
+            }
+
+        _uiState.value = currentState.copy(
+            completedTaskIds = updatedCompletedIds
+        )
+    }
+
+    fun updateFilter(filter: TaskFilter) {
+        _uiState.value = _uiState.value.copy(
+            selectedFilter = filter
+        )
+    }
+    fun addTask(task: DashboardTask) {
+        val currentState = _uiState.value
+
+        _uiState.value = currentState.copy(
+            tasks = currentState.tasks + task
+        )
+    }
+}
